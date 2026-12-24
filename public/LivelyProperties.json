@@ -1,0 +1,19 @@
+{
+  "accentColor": { "type": "color", "text": "Accent color", "value": "#AEC2C9" },
+  "lineOpacity": {
+    "type": "slider", "text": "Line opacity (%)", "help": "Brightness of the contour lines and wireframes",
+    "min": 10, "max": 100, "step": 1, "value": 55
+  },
+  "sensitivity": {
+    "type": "slider", "text": "Animation sensitivity (%)", "help": "How strongly and quickly the geometry reacts to load",
+    "min": 0, "max": 200, "step": 5, "value": 100
+  },
+  "showCpu": { "type": "checkbox", "text": "Show CPU", "value": true },
+  "showRam": { "type": "checkbox", "text": "Show RAM", "value": true },
+  "showGpu": { "type": "checkbox", "text": "Show GPU", "value": true },
+  "showNowPlaying": { "type": "checkbox", "text": "Show Now Playing", "value": true },
+  "bottomInset": {
+    "type": "slider", "text": "Taskbar clearance (px)", "help": "Lifts the track line above the taskbar. Use 0 if the taskbar auto-hides",
+    "min": 0, "max": 160, "step": 1, "value": 52
+  }
+}

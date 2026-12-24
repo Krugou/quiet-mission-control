@@ -1,0 +1,86 @@
+:root {
+  --bg: #08080a;
+  --accent: #aec2c9;
+  --inset: 0px;
+  --margin: clamp(28px, 5vmin, 72px);
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html, body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--accent);
+  font: 300 13px/1.4 'IBM Plex Mono', Consolas, 'Yu Gothic UI', 'Malgun Gothic', monospace;
+  cursor: default;
+  user-select: none;
+}
+
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+
+main {
+  position: fixed;
+  inset: 0 0 var(--inset);
+  display: grid;
+  grid-template: 1fr minmax(0, 46vh) 1fr / 1fr minmax(0, 40vw);
+  padding: 0 calc(var(--margin) * 2.9);
+}
+
+/* Landscape: instruments sit right of centre, leaving the left for desktop icons. */
+#units {
+  grid-area: 2 / 2;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(11vmin, 30%);
+  justify-content: space-between;
+}
+
+.unit { display: grid; grid-template-rows: 1fr auto auto; min-height: 0; }
+.unit[hidden], #track[hidden], #status[hidden] { display: none; }
+.shaft { min-height: 0; }
+
+.value {
+  margin-top: 0.3em;
+  font-size: clamp(40px, 7vmin, 104px);
+  font-weight: 100;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.label { margin-top: 0.7em; font-size: clamp(13px, 1.5vmin, 22px); opacity: 0.62; }
+
+#status {
+  position: absolute;
+  top: calc(var(--margin) * 2.9);
+  right: calc(var(--margin) * 2.9);
+  font-size: clamp(13px, 1.5vmin, 22px);
+  opacity: 0.62;
+}
+
+#track { position: absolute; inset: auto 0 0; }
+
+#track p {
+  display: flex;
+  gap: 1.6em;
+  padding: 0 calc(var(--margin) * 2.9) 14px;
+  font-size: clamp(13px, 1.5vmin, 22px);
+}
+
+#track span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; min-width: 0; }
+#title { flex: 0 1 auto; }
+#artist { flex: 0 2 auto; opacity: 0.62; }
+
+#progress { height: 1px; background: rgba(255, 255, 255, 0.09); }
+#progress i { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; }
+
+@media (orientation: portrait) {
+  main {
+    grid-template: 1fr minmax(0, 40vh) 0.55fr / 1fr;
+  }
+  #units { grid-area: 2 / 1; }
+}
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
